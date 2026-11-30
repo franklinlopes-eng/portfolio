@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Franklin Lopes</title>
+<meta name="description" content="Portfólio de Franklin Lopes, graduando em Engenharia Mecânica na UFC: projetos em dados, melhoria contínua, processos, automação e gestão.">
+<meta property="og:title" content="Portfólio Franklin Lopes">
+<meta property="og:description" content="Projetos em dados, melhoria contínua, processos, automação e gestão. Engenharia Mecânica, UFC.">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Paleta Urban Chic. Layout: menu lateral fixo (faixa no celular), painel em cartões e fichas de projeto com carimbo de desenho técnico. */
+:root {
+  --ink: #22223B;
+  --slate: #4A4E69;
+  --rose: #C9ADA7;
+  --mauve: #9A8C98;   /* só decoração, nunca texto */
+  --paper: #F2E9E4;
+  --card: #FFFFFF;
+  --line: #E1D3CD;
+  --tint: #F8F4F1;
+  --blush: #EBDFDB;
+  --font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; line-height: 1.2; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--slate); }
+a:hover { color: var(--ink); }
+button { font-family: var(--font); color: inherit; }
+:focus-visible { outline: 3px solid var(--slate); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--card); padding: 10px 14px; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* ---------- estrutura ---------- */
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--ink) 264px, transparent 264px); }
+.side { background: var(--ink); color: #fff; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 28px 18px 20px; }
+.who .name { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+.who .role { margin-top: 6px; font-size: 13px; color: var(--rose); line-height: 1.45; }
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 42px; padding: 9px 12px; border-radius: 6px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.nav a:hover { background: rgba(255,255,255,0.09); color: #fff; }
+.nav a[aria-current="page"] { background: var(--rose); color: var(--ink); }
+.nav .qt { font-size: 12px; font-weight: 700; opacity: 0.85; }
+.side :focus-visible { outline-color: var(--rose); }
+.foot { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
+.count { background: var(--card); color: var(--ink); border-radius: 8px; padding: 14px 16px; }
+.count strong { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.count span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--slate); }
+.contact { font-size: 12px; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 14px; }
+.contact a { color: #fff; overflow-wrap: anywhere; }
+.contact a:hover { color: var(--rose); }
+
+main { min-width: 0; padding: 32px clamp(16px, 3.2vw, 44px) 64px; }
+.wrap { max-width: 1160px; margin: 0 auto; }
+.js .view { display: none; }
+.js .view.on { display: block; }
+
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.head h1 { font-size: clamp(27px, 3.1vw, 36px); font-weight: 800; letter-spacing: -0.02em; }
+.head .lead { margin-top: 8px; max-width: 66ch; color: var(--slate); }
+.updated { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
+.updated::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--slate); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 18px; border-radius: 6px; border: 1.5px solid var(--slate); background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--card); color: var(--ink); }
+.btn.main { background: var(--slate); color: #fff; }
+.btn.main:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.copied { font-size: 13px; color: var(--slate); font-weight: 600; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+.card > h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+.hint { font-size: 12px; color: var(--slate); margin-top: 12px; line-height: 1.5; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.tag { display: inline-block; background: var(--rose); color: var(--ink); border-radius: 4px; padding: 2px 8px; font-size: 11.5px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+
+/* ---------- visão geral ---------- */
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.kpi strong { display: block; font-size: 32px; font-weight: 800; line-height: 1.05; }
+.kpi b { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; }
+.kpi span { display: block; font-size: 12px; color: var(--slate); line-height: 1.5; }
+.kpi.k-count { display: none; }
+.dash { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.timeline { list-style: none; }
+.timeline li + li { border-top: 1px solid var(--line); }
+.timeline a { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 8px; margin: 0 -8px; text-decoration: none; color: var(--ink); border-radius: 6px; }
+.timeline a:hover { background: var(--tint); }
+.timeline time { font-size: 12px; font-weight: 600; color: var(--slate); padding-top: 2px; white-space: nowrap; }
+.timeline b { display: block; font-size: 14px; line-height: 1.4; }
+.timeline small { display: block; font-size: 12.5px; color: var(--slate); line-height: 1.5; }
+
+.summary { background: var(--blush); border-color: var(--rose); }
+.summary p { font-size: 14px; max-width: 70ch; }
+
+.bars { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.bar { position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr) 14px; gap: 10px; align-items: center; min-height: 40px; padding: 4px 6px; margin: 0 -6px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 12.5px; line-height: 1.3; }
+.bar:hover, .bar:focus-visible { background: var(--tint); color: var(--ink); }
+.track { height: 10px; background: var(--paper); border-radius: 0 4px 4px 0; }
+.fill { display: block; height: 10px; background: var(--slate); border-radius: 0 4px 4px 0; }
+.bar:hover .fill, .bar:focus-visible .fill { background: var(--ink); }
+.bar .n { font-weight: 700; text-align: right; }
+.tip { position: absolute; left: 6px; right: 6px; top: calc(100% - 2px); z-index: 5; background: var(--ink); color: #fff; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.45; opacity: 0; visibility: hidden; pointer-events: none; }
+.bar:hover .tip, .bar:focus-visible .tip { opacity: 1; visibility: visible; }
+
+.stack { display: flex; gap: 2px; height: 12px; margin-bottom: 14px; }
+.stack span:first-child { flex: 3; background: var(--ink); border-radius: 4px 0 0 4px; }
+.stack span:last-child { flex: 1; background: var(--mauve); border-radius: 0 4px 4px 0; }
+.legend { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.sw { width: 12px; height: 12px; border-radius: 3px; background: var(--ink); transform: translateY(1px); }
+.sw.m { background: var(--mauve); }
+
+.next { list-style: none; display: flex; flex-direction: column; }
+.next li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 9px 0; font-size: 13px; line-height: 1.5; }
+.next li + li { border-top: 1px solid var(--line); }
+.next b { font-size: 12px; color: var(--slate); }
+
+/* ---------- projetos ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { min-height: 42px; padding: 8px 14px; border-radius: 6px; border: 1.5px solid var(--rose); background: var(--card); font-size: 13px; font-weight: 600; cursor: pointer; }
+.filter:hover { border-color: var(--slate); }
+.filter span { font-weight: 500; }
+.filter[aria-pressed="true"] { background: var(--slate); border-color: var(--slate); color: #fff; }
+.result { margin-top: 10px; font-size: 13px; color: var(--slate); }
+.index { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+.index a { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; text-decoration: none; color: var(--ink); }
+.index a:hover { border-color: var(--slate); color: var(--ink); }
+.index i { font-style: normal; font-weight: 800; font-size: 14px; width: 28px; height: 28px; border-radius: 4px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+.index b { display: block; font-size: 13px; line-height: 1.35; }
+.index small { display: block; font-size: 11.5px; color: var(--slate); }
+
+.ficha { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: clamp(16px, 2.6vw, 32px); margin-top: 28px; scroll-margin-top: 16px; container-type: inline-size; }
+.stamp { border: 1.5px solid var(--ink); }
+.stamp-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1.5px solid var(--ink); }
+.stamp-title { padding: 16px 18px; }
+.stamp-title h2 { font-size: clamp(21px, 2.6vw, 29px); font-weight: 800; letter-spacing: -0.015em; }
+.stamp-title h2:focus { outline: none; }
+.stamp-title p { margin-top: 6px; color: var(--slate); font-size: 14px; max-width: 64ch; }
+.stamp-no { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 104px; padding: 10px 14px; background: var(--ink); color: #fff; }
+.stamp-no span { font-size: 11px; color: var(--rose); }
+.stamp-no strong { font-size: 30px; font-weight: 800; line-height: 1.1; }
+.stamp dl { margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--ink); }
+.stamp dl > div { background: var(--card); padding: 10px 14px; grid-column: span 2; }
+.stamp dl > div.w3 { grid-column: span 3; }
+.stamp dl > div.w6 { grid-column: 1 / -1; }
+.stamp dt { font-size: 11px; font-weight: 500; color: var(--slate); }
+.stamp dd { margin: 2px 0 0; font-size: 13px; font-weight: 600; line-height: 1.45; }
+.state { display: inline-flex; align-items: center; gap: 7px; }
+.state::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.state.m::before { background: var(--mauve); }
+.ficha > .tags { margin-top: 12px; }
+
+.notice { margin-top: 16px; border: 1px solid var(--rose); background: var(--blush); border-radius: 6px; padding: 10px 14px; font-size: 13px; }
+.sec { margin-top: 32px; }
+.sec h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.sec h4 { font-size: 14px; font-weight: 700; margin: 20px 0 8px; }
+.sec h4:first-child { margin-top: 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.split > * { min-width: 0; }
+.text { max-width: 74ch; }
+.text p + p { margin-top: 10px; }
+.points { list-style: none; display: flex; flex-direction: column; gap: 8px; max-width: 76ch; }
+.points li { position: relative; padding-left: 18px; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 7px; height: 7px; background: var(--mauve); }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 18px; }
+.nums > div { background: var(--tint); padding: 14px 16px; }
+.nums strong { display: block; font-size: 26px; font-weight: 800; line-height: 1.1; }
+.nums span { display: block; margin-top: 4px; font-size: 12px; color: var(--slate); line-height: 1.45; }
+
+figure { margin: 0; min-width: 0; }
+.zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: var(--card); border-radius: 4px; overflow: hidden; cursor: zoom-in; }
+.zoom:hover { border-color: var(--slate); }
+.zoom img { width: 100%; }
+figcaption { margin-top: 6px; font-size: 12px; color: var(--slate); line-height: 1.5; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; align-items: start; }
+.figs.one { grid-template-columns: minmax(0, 1fr); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; background: var(--tint); }
+.maint td:first-child { white-space: nowrap; }
+
+/* fluxos */
+.flowbox { margin-top: 20px; background: var(--tint); border-radius: 8px; padding: 16px; container-type: inline-size; }
+.flowbox > p.t { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.flowbox .note { margin-top: 12px; font-size: 12.5px; color: var(--slate); }
+.flow { list-style: none; display: flex; gap: 24px; }
+.flow li { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--card); border: 1.5px solid var(--slate); border-radius: 6px; padding: 10px 8px; font-size: 12px; font-weight: 700; line-height: 1.35; }
+.flow li small { font-size: 11px; font-weight: 500; margin-top: 4px; }
+.flow li + li::before { content: ""; position: absolute; left: -22px; top: 50%; width: 14px; height: 2px; margin-top: -1px; background: var(--slate); }
+.flow li + li::after { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -5px; border-left: 7px solid var(--slate); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.flow li.done { background: var(--ink); border-color: var(--ink); color: #fff; }
+.flow li.doing { background: var(--rose); border-color: var(--ink); }
+.flow li.plan { border-style: dashed; }
+@container (max-width: 760px) {
+  .flow { flex-direction: column; gap: 22px; }
+  .flow li + li::before { left: 50%; top: -20px; width: 2px; height: 13px; margin: 0 0 0 -1px; }
+  .flow li + li::after { left: 50%; top: -9px; margin: 0 0 0 -5px; border-top: 7px solid var(--slate); border-bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+}
+
+.map { display: grid; grid-template-columns: minmax(0,1fr) 108px minmax(0,1fr) 40px minmax(0,1fr); row-gap: 10px; align-items: center; }
+.node { background: var(--card); border: 1.5px solid var(--slate); border-radius: 6px; padding: 12px 8px; text-align: center; font-size: 12.5px; font-weight: 700; }
+.link { position: relative; height: 34px; margin: 0 6px; font-size: 11px; color: var(--slate); text-align: center; line-height: 1.2; }
+.link::before { content: ""; position: absolute; left: 0; right: 5px; top: 50%; height: 2px; margin-top: -1px; background: var(--slate); }
+.link::after { content: ""; position: absolute; right: 0; top: 50%; margin-top: -5px; border-left: 7px solid var(--slate); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.link span { position: absolute; left: 0; right: 0; bottom: calc(50% + 5px); }
+.node.dashn { grid-column: 5; grid-row: 1 / span 3; align-self: stretch; display: flex; flex-direction: column; justify-content: center; background: var(--ink); border-color: var(--ink); color: #fff; font-size: 14px; }
+.node.dashn small { font-weight: 500; font-size: 11.5px; color: var(--rose); }
+.map .full { grid-column: 1 / -1; background: var(--blush); border: 1px solid var(--rose); border-radius: 6px; padding: 9px; text-align: center; font-size: 12px; }
+@container (max-width: 600px) {
+  .map { grid-template-columns: minmax(0,1fr) 72px minmax(0,1fr); }
+  .node { font-size: 11.5px; padding: 11px 4px; }
+  .map .link.out { display: none; }
+  .node.dashn { grid-column: 1 / -1; grid-row: auto; margin-top: 22px; position: relative; }
+  .node.dashn::before { content: ""; position: absolute; left: 50%; top: -17px; margin-left: -6px; border-top: 9px solid var(--slate); border-left: 6px solid transparent; border-right: 6px solid transparent; }
+  .link { font-size: 10px; margin: 0 3px; }
+}
+
+.credits { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 12.5px; color: var(--slate); max-width: 88ch; }
+.credits b { color: var(--ink); }
+.back { margin-top: 20px; font-size: 13px; font-weight: 600; }
+.empty { margin-top: 24px; }
+
+/* ---------- cursos e perfil ---------- */
+.courses { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.course { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.course h3 { font-size: 15px; }
+.course dl { margin: auto 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 13px; }
+.course dt { color: var(--slate); }
+.course dd { margin: 0; font-weight: 600; }
+.sub { font-size: 18px; font-weight: 700; margin: 30px 0 12px; }
+.langs { max-width: 520px; }
+
+.profile { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.profile > .card { grid-column: span 3; }
+.profile > .card.full { grid-column: 1 / -1; }
+.profile > .card.third { grid-column: span 2; }
+.about p { max-width: 72ch; }
+.about p + p { margin-top: 12px; }
+.stackl { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.stackl small { display: block; font-size: 12.5px; color: var(--slate); line-height: 1.5; }
+.tools td:last-child { color: var(--slate); }
+.mail { overflow-wrap: anywhere; user-select: all; }
+
+/* ---------- ampliação de imagem ---------- */
+dialog { width: min(1500px, 96vw); max-width: 96vw; max-height: 94vh; padding: 0; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); }
+dialog::backdrop { background: rgba(34,34,59,0.82); }
+.dlg-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.dlg-bar p { font-size: 13px; line-height: 1.45; }
+.dlg-scroll { overflow: auto; max-height: calc(94vh - 66px); }
+.dlg-scroll img { margin: 0 auto; max-width: 100%; }
+
+@media (max-width: 1120px) {
+  .dash { grid-template-columns: minmax(0, 1fr); }
+  .profile > .card, .profile > .card.third { grid-column: span 3; }
+  .profile > .card.full { grid-column: 1 / -1; }
+}
+@container (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figs { grid-template-columns: minmax(0, 1fr); }
+  .stamp dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stamp dl > div, .stamp dl > div.w3 { grid-column: span 1; }
+  .stamp dl > div.w6 { grid-column: 1 / -1; }
+}
+@container (max-width: 460px) {
+  .stamp-top { grid-template-columns: minmax(0, 1fr); }
+  .stamp-no { order: -1; flex-direction: row; gap: 8px; justify-content: flex-start; padding: 6px 14px; }
+  .stamp-no strong { font-size: 18px; }
+  .stamp dl > div { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .app { display: flex; flex-direction: column; background: none; }
+  .side { display: contents; }
+  .who { order: 1; background: var(--ink); color: #fff; padding: 20px 16px 8px; }
+  .nav { order: 2; position: sticky; top: 0; z-index: 20; flex-direction: row; background: var(--ink); padding: 8px 10px 10px; }
+  .nav a { flex: 1 1 auto; justify-content: center; text-align: center; white-space: normal; font-size: 12.5px; line-height: 1.25; padding: 6px 7px; min-height: 44px; }
+  .nav .qt { display: none; }
+  .nav :focus-visible { outline-color: var(--rose); outline-offset: -3px; }
+  main { order: 3; padding-top: 22px; }
+  .foot { order: 4; margin: 0; background: var(--ink); color: #fff; padding: 20px 16px 28px; }
+  .foot .count { display: none; }
+  .foot .contact { border-top: 0; padding-top: 0; font-size: 13px; gap: 10px; }
+  .foot :focus-visible { outline-color: var(--rose); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi.k-count { display: block; }
+  .ficha { scroll-margin-top: 70px; }
+  .dlg-scroll img.wide { max-width: none; width: 1000px; }
+}
+@media (max-width: 560px) {
+  .profile > .card, .profile > .card.third { grid-column: 1 / -1; }
+  .timeline a { grid-template-columns: 66px minmax(0, 1fr); }
+  .timeline .tag { grid-column: 2; justify-self: start; }
+  .bar { grid-template-columns: 118px minmax(0, 1fr) 14px; }
+  .ficha { margin-left: -4px; margin-right: -4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tip { transition: opacity 0.15s; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo" id="skip">Pular para o conteúdo</a>
+<div class="app">
+
+<aside class="side">
+  <div class="who">
+    <p class="name">Franklin Lopes</p>
+    <p class="role">Prototipagem e gestão de projetos<br>Engenharia Mecânica, UFC</p>
+  </div>
+  <nav class="nav" aria-label="Seções do portfólio">
+    <a href="#visao-geral" data-nav="visao-geral" aria-current="page">Visão geral</a>
+    <a href="#projetos" data-nav="projetos" data-filter="todos">Projetos <span class="qt">4</span></a>
+    <a href="#cursos" data-nav="cursos">Cursos e idiomas</a>
+    <a href="#perfil" data-nav="perfil">Perfil</a>
+  </nav>
+  <div class="foot">
+    <div class="count"><strong data-days>12/2028</strong><span data-days-label>formatura prevista</span></div>
+    <div class="contact">
+      <a href="mailto:franklin.lpzs@alu.ufc.br">franklin.lpzs@alu.ufc.br</a>
+      <a href="https://www.linkedin.com/in/franklin-lpzs" target="_blank" rel="noopener">linkedin.com/in/franklin-lpzs</a>
+    </div>
+  </div>
+</aside>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- ================= VISÃO GERAL ================= -->
+<section class="view on" id="v-visao-geral" aria-labelledby="h-geral">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 id="h-geral">Painel de carreira</h1>
+      <p class="lead">Franklin Lopes, Analista de Prototipagem e Gestão de Projetos no LAPPI e graduando em Engenharia Mecânica na UFC. Atuo com dados, melhoria contínua e padronização de processos.</p>
+      <div class="actions">
+        <a class="btn main" href="#projetos" data-filter="todos">Ver projetos</a>
+        <a class="btn" href="https://www.linkedin.com/in/franklin-lpzs" target="_blank" rel="noopener">Abrir LinkedIn</a>
+        <button type="button" class="btn" data-copy>Copiar e-mail</button>
+        <span class="copied" role="status" data-copied></span>
+      </div>
+    </div>
+    <span class="updated">Atualizado em novembro de 2026</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><strong>4</strong><b>projetos documentados</b><span>3 do LAPPI e 1 de curso</span></div>
+    <div class="kpi"><strong>5</strong><b>áreas com projeto</b><span>Dados, melhoria, processos, automação e gestão</span></div>
+    <div class="kpi"><strong>3</strong><b>cursos em andamento</b><span>Lean Six Sigma, Excel e Power BI, Python</span></div>
+    <div class="kpi k-count"><strong data-days>12/2028</strong><b data-days-short>formatura</b><span>prevista para dezembro de 2028</span></div>
+  </div>
+
+  <div class="dash">
+    <div class="col">
+      <div class="card">
+        <h2>Entregas e marcos</h2>
+        <ul class="timeline">
+          <li><a href="#projeto-planilha"><time datetime="2026-11">nov 2026</time><span><b>Planilha de gestão do LAPPI</b><small>Implementada e em uso na rotina do laboratório</small></span><span class="tag">Dados e BI</span></a></li>
+          <li><a href="#projeto-padronizacao"><time datetime="2026-11">nov 2026</time><span><b>Capacitação em impressão 3D</b><small>3 dias, pelo menos 20 membros</small></span><span class="tag">Gestão</span></a></li>
+          <li><a href="#projeto-maquete"><time datetime="2026-10">out 2026</time><span><b>Maquete exibida no DTEC</b><small>Desafio Tecnológico da RAITEC/UFC</small></span><span class="tag">Processos</span></a></li>
+          <li><a href="#projeto-padronizacao"><time datetime="2026-09">set 2026</time><span><b>Início da padronização no LAPPI</b><small>POPs, checklists e perfis de fatiamento</small></span><span class="tag">Melhoria Contínua</span></a></li>
+          <li><a href="#projeto-maquete"><time datetime="2026-07">jul 2026</time><span><b>Maquete industrial de drones concluída</b><small>14 versões de planta baixa até o projeto final</small></span><span class="tag">Gestão</span></a></li>
+          <li><a href="#projeto-estoque"><time datetime="2026">2026</time><span><b>Controle de estoque em Excel</b><small>Projeto próprio de prática durante o curso</small></span><span class="tag">Dados e BI</span></a></li>
+          <li><a href="#projeto-maquete"><time datetime="2025-05">mai 2025</time><span><b>Início da maquete de drones</b><small>Parceria entre LAPPI e PET Engenharia de Produção</small></span><span class="tag">Processos</span></a></li>
+        </ul>
+      </div>
+      <div class="card summary">
+        <h2>Resumo</h2>
+        <p>No LAPPI/UFC, lidero a padronização da impressão 3D, com 4 POPs elaborados, 2 checklists e capacitação de pelo menos 20 membros, em validação até dezembro de 2026. Desenvolvi no Google Sheets a planilha de gestão do laboratório, em uso desde novembro, e liderei a maquete de uma indústria de drones, exibida no DTEC.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2>Projetos por área</h2>
+        <ul class="bars">
+          <li><a class="bar" href="#projetos" data-filter="dados"><span>Dados e BI</span><span class="track" aria-hidden="true"><span class="fill" style="width:50%"></span></span><span class="n">2</span><span class="tip">Planilha do LAPPI e controle de estoque</span></a></li>
+          <li><a class="bar" href="#projetos" data-filter="melhoria"><span>Melhoria Contínua</span><span class="track" aria-hidden="true"><span class="fill" style="width:25%"></span></span><span class="n">1</span><span class="tip">Padronização no LAPPI</span></a></li>
+          <li><a class="bar" href="#projetos" data-filter="processos"><span>Processos e Padronização</span><span class="track" aria-hidden="true"><span class="fill" style="width:75%"></span></span><span class="n">3</span><span class="tip">Padronização, planilha do LAPPI e maquete</span></a></li>
+          <li><a class="bar" href="#projetos" data-filter="automacao"><span>Automação</span><span class="track" aria-hidden="true"><span class="fill" style="width:25%"></span></span><span class="n">1</span><span class="tip">Planilha do LAPPI</span></a></li>
+          <li><a class="bar" href="#projetos" data-filter="gestao"><span>Gestão</span><span class="track" aria-hidden="true"><span class="fill" style="width:50%"></span></span><span class="n">2</span><span class="tip">Padronização e maquete</span></a></li>
+        </ul>
+        <p class="hint">Número de projetos que comprovam cada área, de um total de 4. Clique em uma barra para ver os projetos.</p>
+      </div>
+
+      <div class="card">
+        <h2>Situação dos projetos</h2>
+        <div class="stack" aria-hidden="true"><span></span><span></span></div>
+        <ul class="legend">
+          <li><span class="sw" aria-hidden="true"></span><span><strong>3 concluídos ou em uso:</strong> planilha do LAPPI, maquete e controle de estoque</span></li>
+          <li><span class="sw m" aria-hidden="true"></span><span><strong>1 em implantação:</strong> padronização no LAPPI</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Próximos marcos</h2>
+        <ul class="next">
+          <li><b>nov e dez 2026</b><span>Ciclo piloto de análise de falhas de impressão (relatório A3), previsto de 30/11 a 11/12</span></li>
+          <li><b>dez 2026</b><span>Validação da padronização no LAPPI</span></li>
+          <li><b>A concluir</b><span>POPs restantes e cursos em andamento</span></li>
+          <li><b>dez 2028</b><span>Formatura em Engenharia Mecânica</span></li>
+          <li><b>Ideia futura</b><span>Assistente de diagnóstico de falhas de impressão</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= PROJETOS ================= -->
+<section class="view" id="v-projetos" aria-labelledby="h-proj">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 id="h-proj">Projetos</h1>
+      <p class="lead">Cada ficha mostra o ponto de partida, a solução, as decisões técnicas, os resultados e os próximos passos. Toque ou clique em uma imagem para ampliar.</p>
+    </div>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrar projetos por área">
+    <button type="button" class="filter" data-f="todos" aria-pressed="true">Todos <span>(4)</span></button>
+    <button type="button" class="filter" data-f="dados" aria-pressed="false">Dados e BI <span>(2)</span></button>
+    <button type="button" class="filter" data-f="melhoria" aria-pressed="false">Melhoria Contínua <span>(1)</span></button>
+    <button type="button" class="filter" data-f="processos" aria-pressed="false">Processos e Padronização <span>(3)</span></button>
+    <button type="button" class="filter" data-f="automacao" aria-pressed="false">Automação <span>(1)</span></button>
+    <button type="button" class="filter" data-f="gestao" aria-pressed="false">Gestão <span>(2)</span></button>
+  </div>
+  <p class="result" role="status" id="result">Mostrando os 4 projetos.</p>
+
+  <ul class="index" aria-label="Índice dos projetos">
+    <li data-areas="melhoria processos gestao"><a href="#projeto-padronizacao"><i>1</i><span><b>Padronização no LAPPI</b><small>Em implantação</small></span></a></li>
+    <li data-areas="dados processos automacao"><a href="#projeto-planilha"><i>2</i><span><b>Planilha de gestão do LAPPI</b><small>Em uso</small></span></a></li>
+    <li data-areas="processos gestao"><a href="#projeto-maquete"><i>3</i><span><b>Maquete industrial de drones</b><small>Concluída</small></span></a></li>
+    <li data-areas="dados"><a href="#projeto-estoque"><i>4</i><span><b>Controle de estoque em Excel</b><small>Projeto de prática</small></span></a></li>
+  </ul>
+
+  <!-- PROJETO 1 -->
+  <article class="ficha" id="projeto-padronizacao" data-areas="melhoria processos gestao">
+    <header class="stamp">
+      <div class="stamp-top">
+        <div class="stamp-title">
+          <h2 tabindex="-1">Padronização da produção no LAPPI</h2>
+          <p>POPs, checklists, perfis de fatiamento e capacitação para o conhecimento ficar na equipe.</p>
+        </div>
+        <div class="stamp-no"><span>Projeto</span><strong>1</strong></div>
+      </div>
+      <dl>
+        <div><dt>Local</dt><dd>LAPPI, Universidade Federal do Ceará</dd></div>
+        <div><dt>Período</dt><dd>09/2026 a 12/2026</dd></div>
+        <div><dt>Papel</dt><dd>Líder e idealizador técnico</dd></div>
+        <div class="w3"><dt>Tema</dt><dd>Padronização da impressão 3D</dd></div>
+        <div class="w3"><dt>Situação</dt><dd><span class="state m">Em implantação e validação</span></dd></div>
+        <div class="w6"><dt>Ferramentas e métodos</dt><dd>Google Docs, Word/PDF, Creality Print, manual da Creality K1C, princípios Kaizen/Lean e relatório A3 (medição prevista)</dd></div>
+      </dl>
+    </header>
+    <ul class="tags" aria-label="Áreas"><li class="tag">Melhoria Contínua</li><li class="tag">Processos e Padronização</li><li class="tag">Gestão</li></ul>
+
+    <div class="sec">
+      <h3>Situação e problema</h3>
+      <div class="split">
+        <ul class="points">
+          <li>Peças impressas por outros membros sem supervisão saíam com falhas de acabamento e baixa resistência, muitas vezes exigindo de 2 a 4 tentativas (observação da rotina, sem registro).</li>
+          <li>O resultado era desperdício de filamento, retrabalho e atraso.</li>
+          <li>Causas: ajustes aleatórios no fatiador e conhecimento não documentado depois da renovação da equipe.</li>
+        </ul>
+        <figure>
+          <button type="button" class="zoom"><img src="img/p1-cabecalho-pop003.webp" width="1549" height="900" loading="lazy" alt="Cabeçalho do POP 003, troca de bico da Creality K1C, com código, edição, data, objetivo e escopo"></button>
+          <figcaption>POP 003, troca de bico: identificação, objetivo e escopo</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Solução e decisões técnicas</h3>
+      <ul class="points">
+        <li><strong>4 POPs elaborados:</strong> inserção e retirada de filamento, desentupimento do bico, troca de bico e troca do hotend. Outros 2 em elaboração: correias e lubrificação; erros comuns.</li>
+        <li><strong>2 checklists de uma página:</strong> pré e pós-impressão e preparação para eventos.</li>
+        <li><strong>Perfis no Creality Print para a K1C,</strong> com altura de camada, velocidade, preenchimento e acabamento definidos.</li>
+      </ul>
+      <div class="nums">
+        <div><strong>4</strong><span>POPs elaborados, mais 2 em elaboração</span></div>
+        <div><strong>2</strong><span>checklists</span></div>
+        <div><strong>3</strong><span>dias de capacitação</span></div>
+        <div><strong>20+</strong><span>membros capacitados</span></div>
+      </div>
+      <div class="flowbox">
+        <p class="t">Etapas do projeto em 29/11/2026</p>
+        <ol class="flow">
+          <li class="done">Diagnóstico das falhas<small>Concluído</small></li>
+          <li class="doing">POPs e checklists<small>4 de 6 POPs</small></li>
+          <li class="done">Perfis de fatiamento<small>Concluído</small></li>
+          <li class="done">Capacitação<small>Concluída</small></li>
+          <li class="doing">Validação<small>Em andamento</small></li>
+          <li class="plan">Medição em A3<small>Prevista</small></li>
+        </ol>
+      </div>
+      <div class="split" style="margin-top:24px">
+        <div>
+          <h4>Capacitação, novembro de 2026</h4>
+          <ul class="points">
+            <li>3 encontros de 1h a 1h30: funcionamento da máquina; fatiamento, filamentos e qualidade; manutenção preventiva e corretiva.</li>
+            <li>Aprendizado verificado em um caso prático de encomenda: precificar, configurar o fatiador e justificar as escolhas.</li>
+          </ul>
+          <h4>Manutenção preventiva da K1C</h4>
+          <table class="maint">
+            <thead><tr><th scope="col" style="white-space:nowrap">A cada</th><th scope="col">Atividades</th></tr></thead>
+            <tbody>
+              <tr><td>15 dias</td><td>Limpeza da mesa PEI</td></tr>
+              <tr><td>30 dias</td><td>Limpeza do eixo X e do hotend; autoteste</td></tr>
+              <tr><td>60 dias</td><td>Lubrificação dos eixos Z e Y; abertura da extrusora; limpeza das ventoinhas; inspeção das correias</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">Rotina construída com a minha participação.</p>
+        </div>
+        <figure>
+          <button type="button" class="zoom"><img src="img/p1-checklist.webp" width="1528" height="2289" loading="lazy" alt="Checklist de pré e pós-impressão 3D do LAPPI, com seis passos antes, seis depois e avisos de segurança"></button>
+          <figcaption>Checklist de pré e pós-impressão (CHK 001)</figcaption>
+        </figure>
+      </div>
+      <div class="figs">
+        <figure>
+          <button type="button" class="zoom"><img src="img/p1-fluxo-pop001.webp" width="1491" height="1094" loading="lazy" alt="Fluxograma do POP 001 em duas partes, antes e depois da impressão, com a decisão sobre fio contínuo"></button>
+          <figcaption>Fluxograma do POP 001, inserção e retirada de filamento</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img src="img/p1-fluxo-pop003.webp" width="1549" height="1042" loading="lazy" alt="Fluxograma do POP 003 com quinze passos da troca de bico, decisão sobre extrusão contínua e saídas de erro"></button>
+          <figcaption>Fluxograma do POP 003, com pontos de decisão e de erro</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Resultados e próximos passos</h3>
+      <ul class="points">
+        <li>Padrão adotado pela equipe. A maioria das demandas passou a acertar na primeira tentativa (percepção da rotina, sem registro anterior).</li>
+        <li>A seguir: concluir os 2 POPs, as aprovações e a impressão dos documentos.</li>
+        <li>Previsto de 30/11 a 11/12/2026: relatório A3 para medir a situação atual e o efeito de uma ação sobre a principal falha.</li>
+      </ul>
+    </div>
+    <p class="credits"><b>Créditos.</b> Pedro Weycle, coordenador de gestão: modelo de estrutura, diagramação dos POPs 001 e 002 a partir dos meus passos e revisão dos POPs 003 e 004. Pedro Emílio, coordenador de prototipagem: validação. Gabriel Magalhães: revisão dos checklists.</p>
+    <p class="back"><a href="#projetos">Voltar ao índice</a></p>
+  </article>
+
+  <!-- PROJETO 2 -->
+  <article class="ficha" id="projeto-planilha" data-areas="dados processos automacao">
+    <header class="stamp">
+      <div class="stamp-top">
+        <div class="stamp-title">
+          <h2 tabindex="-1">Planilha de gestão e controle do LAPPI</h2>
+          <p>Um sistema no Google Sheets que reúne encomendas, preço, estoque, manutenção e indicadores.</p>
+        </div>
+        <div class="stamp-no"><span>Projeto</span><strong>2</strong></div>
+      </div>
+      <dl>
+        <div><dt>Local</dt><dd>LAPPI, Universidade Federal do Ceará</dd></div>
+        <div><dt>Período</dt><dd>Implementada em 11/2026</dd></div>
+        <div><dt>Papel</dt><dd>Idealizador e desenvolvedor, trabalho individual</dd></div>
+        <div class="w3"><dt>Tema</dt><dd>Gestão e controle do laboratório</dd></div>
+        <div class="w3"><dt>Situação</dt><dd><span class="state">Em uso na rotina e nas reuniões quinzenais</span></dd></div>
+        <div class="w6"><dt>Ferramentas e métodos</dt><dd>Google Sheets (fórmulas, validação de dados, formatação condicional e dashboard) e indicadores operacionais</dd></div>
+      </dl>
+    </header>
+    <ul class="tags" aria-label="Áreas"><li class="tag">Dados e BI</li><li class="tag">Processos e Padronização</li><li class="tag">Automação</li></ul>
+    <p class="notice"><strong>Dados fictícios.</strong> As imagens usam dados de demonstração. Os valores exibidos não são resultados do laboratório.</p>
+
+    <div class="sec">
+      <h3>Situação e problema</h3>
+      <ul class="points">
+        <li>Desde a fundação, em 2023, o laboratório não tinha registro central de encomendas, insumos ou manutenção.</li>
+        <li>O preço considerava peso, vínculo e pintura, sem tempo de máquina nem depreciação.</li>
+        <li>Informações se perdiam, e era difícil cobrar prazos e medir metas.</li>
+      </ul>
+      <div class="figs one">
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-dash-indicadores.webp" width="1610" height="486" loading="lazy" alt="Cartões do dashboard com faturamento, encomendas, entregas no prazo, lead time, estoque e manutenção, em dados fictícios"></button>
+          <figcaption>Dashboard: indicadores do mês de referência. Dados fictícios.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Solução e decisões técnicas</h3>
+      <ul class="points">
+        <li><strong>7 abas:</strong> Dashboard, Encomendas, Precificação, Estoque com inventário, Manutenção, Histórico de manutenção e Listas.</li>
+        <li><strong>Preço em quatro blocos:</strong> material com perdas; hora de máquina (energia, depreciação e manutenção) mais taxa fixa; taxa administrativa por vínculo; acabamento e pintura opcionais.</li>
+        <li><strong>Alertas:</strong> estoque em atenção até 20% acima do mínimo; manutenção próxima em até 7 dias.</li>
+        <li><strong>Automático:</strong> IDs, lead time, situação do prazo, última manutenção e lista de reposição. <strong>Manual:</strong> o preço final é copiado para Encomendas e o estoque atual é digitado.</li>
+        <li>Evoluiu a antiga planilha de preços e reaproveitou conceitos do projeto de curso.</li>
+      </ul>
+      <div class="flowbox">
+        <p class="t">Como as abas se conectam</p>
+        <div class="map" role="img" aria-label="Precificação passa o preço para Encomendas por cópia manual. O Histórico atualiza a Manutenção automaticamente. Encomendas, Estoque e Manutenção alimentam o Dashboard. A aba Listas padroniza os menus.">
+          <div class="node" style="grid-column:1;grid-row:1">Precificação</div>
+          <div class="link" style="grid-column:2;grid-row:1"><span>cópia manual</span></div>
+          <div class="node" style="grid-column:3;grid-row:1">Encomendas</div>
+          <div class="link out" style="grid-column:4;grid-row:1"></div>
+          <div class="node" style="grid-column:3;grid-row:2">Estoque</div>
+          <div class="link out" style="grid-column:4;grid-row:2"></div>
+          <div class="node" style="grid-column:1;grid-row:3">Histórico</div>
+          <div class="link" style="grid-column:2;grid-row:3"><span>automático</span></div>
+          <div class="node" style="grid-column:3;grid-row:3">Manutenção</div>
+          <div class="link out" style="grid-column:4;grid-row:3"></div>
+          <div class="node dashn">Dashboard<small>indicadores e alertas</small></div>
+          <div class="full">Listas: padroniza os menus suspensos das abas</div>
+        </div>
+      </div>
+      <div class="figs">
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-precificacao.webp" width="1862" height="676" loading="lazy" alt="Aba Precificação com simulações de orçamento e os parâmetros de cálculo, em dados fictícios"></button>
+          <figcaption>Precificação: orçamento calculado por blocos. Dados fictícios.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-encomendas.webp" width="1859" height="687" loading="lazy" alt="Aba Encomendas com responsável, status, datas, lead time e situação do prazo, em dados fictícios"></button>
+          <figcaption>Encomendas: status, prazos e lead time. Dados fictícios.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-estoque.webp" width="1844" height="688" loading="lazy" alt="Aba Estoque com quantidade atual, mínimo, valor e situação de cada item, em dados fictícios"></button>
+          <figcaption>Estoque: situação por item e inventário. Dados fictícios.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-manutencao.webp" width="1858" height="682" loading="lazy" alt="Aba Manutenção com atividades, periodicidade, responsável, próximas datas e status, em dados fictícios"></button>
+          <figcaption>Manutenção: plano preventivo com próximas datas. Dados fictícios.</figcaption>
+        </figure>
+      </div>
+      <h4 style="margin-top:28px">Indicadores acompanhados</h4>
+      <p class="text">Faturamento no mês e em 6 meses; encomendas ativas, concluídas e atrasadas, também por responsável; entregas no prazo contra a meta de 80%; lead time; filamento usado; itens críticos, reposição, valor em estoque e inventário; manutenções.</p>
+      <div class="figs one">
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-dash-faturamento.webp" width="1616" height="400" loading="lazy" alt="Gráficos de faturamento mensal, encomendas ativas por status e entregas no prazo, em dados fictícios"></button>
+          <figcaption>Dashboard: faturamento, status das encomendas e prazo. Dados fictícios.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-dash-estoque.webp" width="1636" height="390" loading="lazy" alt="Gráficos de filamento usado, valor em estoque por categoria e situação do estoque, em dados fictícios"></button>
+          <figcaption>Dashboard: consumo de filamento e situação do estoque. Dados fictícios.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p2-dash-alertas.webp" width="1558" height="358" loading="lazy" alt="Listas de entregas atrasadas, manutenções pendentes e encomendas por responsável, em dados fictícios"></button>
+          <figcaption>Dashboard: o que precisa de ação. Dados fictícios.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Resultados e próximos passos</h3>
+      <ul class="points">
+        <li>A comparação de 6 encomendas reais mostrou que a planilha antiga subestimava o custo. A equipe aprovou um modelo híbrido de preço.</li>
+        <li><strong>Estimativa</strong> de 3 a 4 horas economizadas por mês: orçamento de cerca de 10 para 1 minuto, preparo de reunião de 45 a 60 para cerca de 5 minutos e fim da conferência semanal de cerca de 15 minutos.</li>
+        <li>Desafio: calibrar o custo da hora de máquina com um preço justo e contornar limitações na migração entre editores.</li>
+        <li>Próximos passos: entrada por Google Forms, proteção das fórmulas, custo das manutenções corretivas e novos gráficos.</li>
+      </ul>
+      <div class="nums">
+        <div><strong>7</strong><span>abas integradas</span></div>
+        <div><strong>até 200</strong><span>encomendas suportadas</span></div>
+        <div><strong>10</strong><span>atividades preventivas: 9 da impressora e 1 do ar-condicionado</span></div>
+        <div><strong>3 a 4 h</strong><span>economia mensal estimada</span></div>
+      </div>
+    </div>
+    <p class="back"><a href="#projetos">Voltar ao índice</a></p>
+  </article>
+
+  <!-- PROJETO 3 -->
+  <article class="ficha" id="projeto-maquete" data-areas="processos gestao">
+    <header class="stamp">
+      <div class="stamp-top">
+        <div class="stamp-title">
+          <h2 tabindex="-1">Maquete industrial de drones</h2>
+          <p>Uma fábrica de drones em escala para ensinar fluxo produtivo e layout industrial.</p>
+        </div>
+        <div class="stamp-no"><span>Projeto</span><strong>3</strong></div>
+      </div>
+      <dl>
+        <div><dt>Local</dt><dd>LAPPI/UFC, com o PET Engenharia de Produção</dd></div>
+        <div><dt>Período</dt><dd>05/2025 a 07/2026</dd></div>
+        <div><dt>Papel</dt><dd>Líder do projeto</dd></div>
+        <div class="w3"><dt>Tema</dt><dd>Fluxo produtivo e layout industrial</dd></div>
+        <div class="w3"><dt>Situação</dt><dd><span class="state">Concluída e exibida no DTEC</span></dd></div>
+        <div class="w6"><dt>Ferramentas</dt><dd>AutoCAD 2D, Fusion 360, Creality Print, Excel e impressoras 3D FDM</dd></div>
+      </dl>
+    </header>
+    <ul class="tags" aria-label="Áreas"><li class="tag">Processos e Padronização</li><li class="tag">Gestão</li></ul>
+
+    <div class="sec">
+      <h3>Situação e objetivo</h3>
+      <div class="split">
+        <div class="text">
+          <p>O objetivo era tornar físico e didático o funcionamento de uma planta industrial, para universitários, alunos de escolas e visitantes de eventos.</p>
+          <p>O ponto de partida foi um estudo sobre fabricação de drones e projeto de fábrica, com plantas públicas, materiais de professores, vídeos e documentação.</p>
+        </div>
+        <figure>
+          <button type="button" class="zoom"><img src="img/p3-montagem.webp" width="1600" height="1010" loading="lazy" alt="Maquete montada, com esteiras, máquinas, empilhadeiras, estoques, caminhões e operadores em miniatura"></button>
+          <figcaption>Montagem final da maquete</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Solução e decisões técnicas</h3>
+      <div class="split">
+        <ul class="points">
+          <li><strong>14 versões de planta baixa,</strong> revisadas em reuniões.</li>
+          <li><strong>Arranjo por produto,</strong> em linha.</li>
+          <li>Prioridade ao chão de fábrica e às salas de apoio. Áreas administrativas e de convivência ficaram fora pelo limite da base.</li>
+          <li><strong>Critérios:</strong> fluxo de materiais, posição dos estoques, distância entre máquinas, largura das passagens e circulação segura dos operadores.</li>
+          <li>Modelagem 3D e aproveitamento de modelos prontos para itens comuns.</li>
+        </ul>
+        <figure>
+          <button type="button" class="zoom"><img src="img/p3-planta.webp" width="1672" height="1656" loading="lazy" alt="Planta baixa versão 14, com áreas de fabricação, esteiras, estoques, salas de PCP e manutenção e docas de caminhões"></button>
+          <figcaption>Planta V14, projeto inicial. As áreas de kitting e testes mudaram na montagem.</figcaption>
+        </figure>
+      </div>
+      <div class="flowbox">
+        <p class="t">Fluxo produtivo representado</p>
+        <ol class="flow">
+          <li>Recebimento</li>
+          <li>Armazenagem</li>
+          <li>Fabricação</li>
+          <li>Montagem</li>
+          <li>Embalagem</li>
+          <li>Expedição</li>
+        </ol>
+        <p class="note">Salas de apoio: PCP (planejamento e controle da produção) e Manutenção.</p>
+      </div>
+      <div class="split" style="margin-top:24px">
+        <div>
+          <h4>Construção</h4>
+          <table>
+            <tbody>
+              <tr><th scope="row">Base</th><td>70 × 70 cm, MDF de 15 mm</td></tr>
+              <tr><th scope="row">Paredes</th><td>10 cm de altura, MDF de cerca de 6 mm</td></tr>
+              <tr><th scope="row">Tampa</th><td>Acrílico de 6 mm</td></tr>
+              <tr><th scope="row">Peças</th><td>Impressas em PLA</td></tr>
+            </tbody>
+          </table>
+          <h4>Divisão do trabalho</h4>
+          <p class="text">Minha parte: concepção, plantas, escala, materiais, modelagem e impressão, tarefas e cronograma. A equipe contribuiu com comentários sobre as plantas, impressão, pintura e acabamento.</p>
+        </div>
+        <figure>
+          <button type="button" class="zoom"><img src="img/p3-acrilico.webp" width="1480" height="899" loading="lazy" alt="Maquete protegida pela tampa de acrílico"></button>
+          <figcaption>Maquete com a tampa de acrílico</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Resultados e próximos passos</h3>
+      <ul class="points">
+        <li>Exibida no DTEC, o Desafio Tecnológico da RAITEC/UFC, em 02/10/2026.</li>
+        <li>Uso previsto em aulas, feiras e escolas a partir de 2027.</li>
+        <li>Serve para ensinar layout, fluxo, gestão da produção, PCP, manutenção, ergonomia e segurança.</li>
+      </ul>
+      <div class="figs">
+        <figure>
+          <button type="button" class="zoom"><img src="img/p3-equipe.webp" width="960" height="900" loading="lazy" alt="Equipe reunida atrás da mesa do estande, com a maquete, a impressora 3D e peças impressas"></button>
+          <figcaption>Equipe no DTEC, 02/10/2026</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img src="img/p3-estande.webp" width="1519" height="1600" loading="lazy" alt="Estande no DTEC com a impressora 3D, um notebook, peças impressas e a maquete"></button>
+          <figcaption>Estande no DTEC, com a impressora, peças impressas e a maquete</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="back"><a href="#projetos">Voltar ao índice</a></p>
+  </article>
+
+  <!-- PROJETO 4 -->
+  <article class="ficha" id="projeto-estoque" data-areas="dados">
+    <header class="stamp">
+      <div class="stamp-top">
+        <div class="stamp-title">
+          <h2 tabindex="-1">Controle de estoque em Excel</h2>
+          <p>Projeto próprio de prática que deu origem à ideia da planilha do LAPPI.</p>
+        </div>
+        <div class="stamp-no"><span>Projeto</span><strong>4</strong></div>
+      </div>
+      <dl>
+        <div><dt>Contexto</dt><dd>Curso Excel e Power BI: do Básico ao Avançado, Expert Cursos</dd></div>
+        <div><dt>Período</dt><dd>2026</dd></div>
+        <div><dt>Papel</dt><dd>Autoria individual, por iniciativa própria</dd></div>
+        <div class="w3"><dt>Tema</dt><dd>Controle de estoque e dashboard</dd></div>
+        <div class="w3"><dt>Situação</dt><dd><span class="state">Concluído, projeto de prática</span></dd></div>
+        <div class="w6"><dt>Ferramentas</dt><dd>Excel: tabelas estruturadas, PROCX, SE, E, SEERRO, tabelas e gráficos dinâmicos, segmentação, validação e proteção de abas</dd></div>
+      </dl>
+    </header>
+    <ul class="tags" aria-label="Áreas"><li class="tag">Dados e BI</li></ul>
+    <p class="notice"><strong>Dados fictícios.</strong> O laboratório do cenário é simulado e foi criado para praticar.</p>
+
+    <div class="sec">
+      <h3>Cenário</h3>
+      <p class="text">Um laboratório de impressão 3D simulado, com materiais em 10 categorias, precisa acompanhar cadastro, movimentações e níveis de estoque.</p>
+    </div>
+
+    <div class="sec">
+      <h3>Solução e decisões técnicas</h3>
+      <ul class="points">
+        <li><strong>5 abas:</strong> Cadastro de Materiais, Movimentações e Dashboard, com Análises e Config ocultas para isolar os cálculos.</li>
+        <li><strong>Situação automática:</strong> crítico até o mínimo, atenção até 20% acima e normal.</li>
+        <li><strong>9 tabelas dinâmicas e 18 consultas com PROCX,</strong> com cartões ligados por INFODADOSTABELADINÂMICA.</li>
+        <li>Listas suspensas, alertas por cor e proteção contra edição acidental, sem macros.</li>
+        <li>Movimentações funciona como histórico; o estoque atual é atualizado manualmente.</li>
+      </ul>
+      <div class="flowbox">
+        <p class="t">Caminho do dado até o painel</p>
+        <ol class="flow">
+          <li>Cadastro de materiais</li>
+          <li>Tabelas dinâmicas<small>aba de análises</small></li>
+          <li>Dashboard<small>cartões, gráficos e consulta</small></li>
+        </ol>
+      </div>
+      <div class="figs one">
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p4-dashboard.webp" width="1860" height="670" loading="lazy" alt="Dashboard de estoque com quatro cartões, quatro gráficos, filtro por categoria e consulta por código, em dados fictícios"></button>
+          <figcaption>Dashboard com 4 cartões, 4 gráficos, filtro por categoria e consulta por código. Dados fictícios.</figcaption>
+        </figure>
+      </div>
+      <div class="figs">
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p4-cadastro.webp" width="1861" height="685" loading="lazy" alt="Cadastro de materiais com categoria, fabricante, estoque, valor e situação destacada por cor, em dados fictícios"></button>
+          <figcaption>Cadastro de materiais com situação por cor. Dados fictícios.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom"><img class="wide" src="img/p4-movimentacoes.webp" width="1534" height="683" loading="lazy" alt="Histórico de entradas e saídas ao lado do painel de consulta de um material, em dados fictícios"></button>
+          <figcaption>Movimentações e consulta de material. Dados fictícios.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Aprendizado e próximos passos</h3>
+      <ul class="points">
+        <li>Projeto apresentado a colegas e ao professor tutor do LAPPI.</li>
+        <li>Desafio principal: unir recursos estudados separadamente em uma única arquitetura.</li>
+        <li>A ideia deste projeto serviu de base para a planilha do LAPPI, desenvolvida à parte. Neste, a próxima evolução seria integrar Movimentações ao Estoque Atual com SOMASES.</li>
+      </ul>
+    </div>
+    <p class="back"><a href="#projetos">Voltar ao índice</a></p>
+  </article>
+</div>
+</section>
+
+<!-- ================= CURSOS E IDIOMAS ================= -->
+<section class="view" id="v-cursos" aria-labelledby="h-cursos">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 id="h-cursos">Cursos e idiomas</h1>
+      <p class="lead">Formação complementar em melhoria contínua, análise de dados e programação.</p>
+    </div>
+  </div>
+  <ul class="courses">
+    <li class="course">
+      <h3>Lean Six Sigma Yellow Belt</h3>
+      <dl><dt>Instituição</dt><dd>FM2S, com acreditação do Council for Six Sigma Certification</dd><dt>Carga</dt><dd>24 h</dd><dt>Situação</dt><dd><span class="state m">Em andamento</span></dd></dl>
+    </li>
+    <li class="course">
+      <h3>Excel e Power BI: do Básico ao Avançado</h3>
+      <dl><dt>Instituição</dt><dd>Expert Cursos</dd><dt>Carga</dt><dd>60 h</dd><dt>Situação</dt><dd><span class="state m">Em andamento</span></dd></dl>
+    </li>
+    <li class="course">
+      <h3 lang="en">CS50's Introduction to Programming with Python</h3>
+      <dl><dt>Instituição</dt><dd>Harvard University</dd><dt>Carga</dt><dd>60 h</dd><dt>Situação</dt><dd><span class="state m">Em andamento</span></dd></dl>
+    </li>
+  </ul>
+
+  <h2 class="sub">Idiomas</h2>
+  <div class="card langs">
+    <table>
+      <thead><tr><th scope="col">Idioma</th><th scope="col">Nível</th></tr></thead>
+      <tbody>
+        <tr><td>Português</td><td>Nativo</td></tr>
+        <tr><td>Inglês</td><td>A2/B1, em estudo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ================= PERFIL ================= -->
+<section class="view" id="v-perfil" aria-labelledby="h-perfil">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 id="h-perfil">Franklin Pereira Lopes</h1>
+      <p class="lead">Analista de Prototipagem e Gestão de Projetos no LAPPI e graduando em Engenharia Mecânica na Universidade Federal do Ceará.</p>
+    </div>
+  </div>
+  <div class="profile">
+    <div class="card full about">
+      <h2>Sobre mim</h2>
+      <p>Sou Franklin Lopes, graduando em Engenharia Mecânica pela UFC, e encontro na engenharia a motivação para contribuir para a construção de soluções que façam a diferença.</p>
+      <p>Foi na indústria que encontrei um ambiente com o qual me identifico: um espaço onde tecnologia, processos e pessoas se conectam para transformar ideias em resultados. Desde então, venho direcionando meu desenvolvimento para engenharia de processos, análise de dados e melhoria contínua.</p>
+      <p>No LAPPI, encontrei a oportunidade de colocar essa visão em prática. Através de iniciativas de organização, padronização e desenvolvimento de ferramentas, passei a compreender melhor como pequenas melhorias, quando integradas, podem transformar a maneira como um sistema funciona.</p>
+      <p>Quero seguir desenvolvendo minha capacidade de enxergar além do problema imediato, contribuir para processos mais eficientes e, ao longo dessa trajetória, também compartilhar conhecimento e ajudar outras pessoas a crescer.</p>
+    </div>
+
+    <div class="card">
+      <h2>Atuação</h2>
+      <ul class="stackl">
+        <li><strong>Analista de Prototipagem e Gestão de Projetos</strong><small>LAPPI, Laboratório de Prototipagem de Produtos Inovadores (UFC), 2025 até hoje<br>Prototipagem, POPs, padronização, planilha de gestão, capacitação e maquete industrial</small></li>
+        <li><strong>Subsistema de Chassi e Comercial</strong><small>Equipe Siará Baja SAE (UFC), 2026<br>Chassi, fabricação, montagem, controle de qualidade e patrocínios</small></li>
+        <li><strong>Coordenador de Pesquisa</strong><small>PET Engenharia Mecânica (UFC), 2024<br>Projetos, modelagem 3D e documentação técnica</small></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Ferramentas</h2>
+      <table class="tools">
+        <thead><tr><th scope="col">Ferramenta</th><th scope="col">Nível</th></tr></thead>
+        <tbody>
+          <tr><td>Excel</td><td>Intermediário a avançado</td></tr>
+          <tr><td>Power BI</td><td>Intermediário</td></tr>
+          <tr><td>SolidWorks, Fusion e AutoCAD</td><td>Intermediário</td></tr>
+          <tr><td>Python</td><td>Básico, em evolução</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card third">
+      <h2>Formação</h2>
+      <ul class="stackl">
+        <li><strong>Engenharia Mecânica</strong><small>Universidade Federal do Ceará (UFC)<br>6º semestre, formatura prevista para 2028.2 (12/2028)</small></li>
+      </ul>
+    </div>
+
+    <div class="card third">
+      <h2>Áreas de interesse</h2>
+      <ul class="tags">
+        <li class="tag">Análise de Dados</li><li class="tag">Planejamento</li><li class="tag">Engenharia de Processos</li><li class="tag">Melhoria Contínua</li><li class="tag">Qualidade</li><li class="tag">Operações</li><li class="tag">Manufatura</li>
+      </ul>
+    </div>
+
+    <div class="card third">
+      <h2>Contato</h2>
+      <ul class="stackl">
+        <li><span class="mail">franklin.lpzs@alu.ufc.br</span></li>
+        <li><a href="https://www.linkedin.com/in/franklin-lpzs" target="_blank" rel="noopener">linkedin.com/in/franklin-lpzs</a></li>
+        <li><button type="button" class="btn" data-copy>Copiar e-mail</button> <span class="copied" role="status" data-copied></span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+</div>
+
+<dialog id="viewer" aria-labelledby="viewer-cap">
+  <div class="dlg-bar">
+    <p id="viewer-cap"></p>
+    <button type="button" class="btn" id="viewer-close">Fechar</button>
+  </div>
+  <div class="dlg-scroll"><img id="viewer-img" alt=""></div>
+</dialog>
+
+<script>
+(function () {
+  var views = ['visao-geral', 'projetos', 'cursos', 'perfil'];
+  var projects = ['projeto-padronizacao', 'projeto-planilha', 'projeto-maquete', 'projeto-estoque'];
+  var names = { todos: 'Todos', dados: 'Dados e BI', melhoria: 'Melhoria Contínua', processos: 'Processos e Padronização', automacao: 'Automação', gestao: 'Gestão' };
+  var current = 'todos';
+  var $ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function setFilter(f) {
+    if (!names[f]) f = 'todos';
+    current = f;
+    $('[data-areas]').forEach(function (el) {
+      el.hidden = f !== 'todos' && el.getAttribute('data-areas').split(' ').indexOf(f) < 0;
+    });
+    $('.filter').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === f)); });
+    var total = $('.ficha').length;
+    var shown = $('.ficha').filter(function (a) { return !a.hidden; }).length;
+    document.getElementById('result').textContent = f === 'todos'
+      ? 'Mostrando os ' + total + ' projetos.'
+      : 'Mostrando ' + shown + ' de ' + total + ' projetos em ' + names[f] + '.';
+  }
+
+  function showView(v) {
+    $('.view').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
+    $('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v) {
+        a.setAttribute('aria-current', 'page');
+      } else a.removeAttribute('aria-current');
+    });
+  }
+
+  function route(focusTarget) {
+    var h = (location.hash || '').slice(1);
+    if (projects.indexOf(h) > -1) {
+      showView('projetos');
+      var art = document.getElementById(h);
+      if (art.hidden) setFilter('todos');
+      requestAnimationFrame(function () {
+        art.scrollIntoView({ block: 'start' });
+        if (focusTarget) art.querySelector('h2').focus({ preventScroll: true });
+      });
+    } else if (views.indexOf(h) > -1 || h === '') {
+      showView(h || 'visao-geral');
+      window.scrollTo(0, 0);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.id === 'skip') return;
+    var h = a.getAttribute('href').slice(1);
+    if (a.hasAttribute('data-filter')) setFilter(a.getAttribute('data-filter'));
+    e.preventDefault();
+    if ((location.hash || '').slice(1) === h) route(true);
+    else location.hash = h;
+  });
+  window.addEventListener('hashchange', function () { route(true); });
+
+  document.getElementById('skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById('conteudo').focus();
+  });
+
+  $('.filter').forEach(function (b) {
+    b.addEventListener('click', function () { setFilter(b.getAttribute('data-f')); });
+  });
+
+  /* contador de dias até dezembro de 2028 */
+  var now = new Date();
+  var days = Math.round((Date.UTC(2028, 11, 1) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  if (days > 0) {
+    $('[data-days]').forEach(function (el) { el.textContent = String(days); });
+    $('[data-days-label]').forEach(function (el) { el.textContent = 'dias até dezembro de 2028, mês previsto da formatura'; });
+    $('[data-days-short]').forEach(function (el) { el.textContent = 'dias até a formatura'; });
+  }
+
+  /* copiar e-mail */
+  var mail = 'franklin.lpzs@alu.ufc.br';
+  $('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var out = b.parentNode.querySelector('[data-copied]');
+      var fail = function () { out.textContent = 'Copie: ' + mail; };
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(mail).then(function () { out.textContent = 'E-mail copiado'; }, fail);
+    });
+  });
+
+  /* ampliar imagens */
+  var dlg = document.getElementById('viewer');
+  var big = document.getElementById('viewer-img');
+  var cap = document.getElementById('viewer-cap');
+  $('.zoom').forEach(function (b) {
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', function () {
+      if (!dlg.showModal) return;
+      var img = b.querySelector('img');
+      big.src = img.getAttribute('src');
+      big.alt = img.alt;
+      big.className = img.className;
+      cap.textContent = b.parentNode.querySelector('figcaption').textContent;
+      dlg.showModal();
+    });
+  });
+  document.getElementById('viewer-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  route(false);
+})();
+</script>
+</body>
+</html>
